@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streamer's Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+        }
+        
+        .brand-green { background-color: #00BF63; }
+        .brand-green-text { color: #00BF63; }
+        .brand-green-hover:hover { background-color: #00A055; }
+        .glow-effect { box-shadow: 0 0 20px rgba(0, 191, 99, 0.3); }
+        .text-glow { text-shadow: 0 0 10px rgba(0, 191, 99, 0.5); }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(0, 191, 99, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(0, 191, 99, 0.1) 0%, transparent 50%);
+        }
+
+        .form-input {
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            background-color: #222;
+            border-color: #00BF63;
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 191, 99, 0.5);
+        }
+
+        /* Tab Styles */
+        .tab-button {
+            background-color: #2d3748;
+            transition: all 0.3s ease;
+            font-size: 0.8rem; /* Even smaller for more tabs */
+            padding: 0.5rem 0.5rem;
+        }
+        .tab-button.active {
+            background-color: #00BF63;
+            color: black;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+            }
+        }
+
+        .pulse-glow-animation {
+            animation: pulse-glow 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+
+    <!-- Hero Section -->
+    <section class="hero-pattern py-16 sm:py-20 min-h-screen flex items-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <!-- Coaching Plans Button -->
+            <div class="text-center mb-12">
+                <a href="https://app.hubfit.io/plans/68c4f64b46d9d52c7eda874f" target="_blank" class="inline-block bg-[#FF69B4] hover:bg-[#E05D9D] text-black px-8 py-3 rounded-lg text-lg font-bold transition-all duration-300 transform pulse-glow-animation">
+                    Coaching Plans from Fucking Fitness
+                </a>
+            </div>
+            
+            <div class="text-center mb-10">
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4 text-glow leading-tight brand-green-text">
+                    Streamer's Dashboard
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto">
+                    Private tools to help calculate goals and analyze earnings for your live stream sessions.
+                </p>
+                <p class="text-sm text-yellow-400 mt-4"><strong>Disclaimer:</strong> This tool is fully private. No data is saved or transmitted.</p>
+            </div>
+
+            <!-- Dashboard Container -->
+            <div class="bg-gray-800 p-6 sm:p-8 rounded-2xl glow-effect text-left">
+                <!-- Tab Buttons -->
+                <div class="flex border-b border-gray-700 mb-6 flex-wrap">
+                    <button class="tab-button flex-auto py-2 px-3 rounded-t-lg font-bold active" data-tab="goal-calculator">Goals</button>
+                    <button class="tab-button flex-auto py-2 px-3 rounded-t-lg font-bold" data-tab="session-analysis">Analysis</button>
+                    <button class="tab-button flex-auto py-2 px-3 rounded-t-lg font-bold" data-tab="financial-planning">Finances</button>
+                    <button class="tab-button flex-auto py-2 px-3 rounded-t-lg font-bold" data-tab="stream-planner">Planner</button>
+                    <button class="tab-button flex-auto py-2 px-3 rounded-t-lg font-bold" data-tab="session-log">Session Log</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div>
+                    <!-- Goal Calculator Tab -->
+                    <div id="goal-calculator" class="tab-content active space-y-6">
+                        <h2 class="text-2xl font-bold brand-green-text border-b-2 border-gray-600 pb-2">Set Your Goal</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                               <label for="cam-site" class="block font-medium mb-1">Select Your Site</label>
+                               <select id="cam-site" class="form-input w-full rounded-md p-2">
+                                   <option value="0.05">Chaturbate / Stripchat / MFC</option>
+                                   <option value="custom">Custom Rate</option>
+                               </select>
+                           </div>
+                           <div>
+                               <label for="desired-earnings" class="block font-medium mb-1">Desired Earnings ($)</label>
+                               <input type="number" id="desired-earnings" placeholder="e.g., 200" class="form-input w-full rounded-md p-2">
+                           </div>
+                           <div class="sm:col-span-2">
+                               <label for="token-value" class="block font-medium mb-1">Value per Token ($)</label>
+                               <input type="number" id="token-value" step="0.01" placeholder="e.g., 0.05" class="form-input w-full rounded-md p-2">
+                           </div>
+                        </div>
+                        <div class="bg-gray-900/50 p-4 rounded-lg text-center">
+                            <p class="text-gray-400 text-sm">Total Tokens Needed</p>
+                            <p id="total-tokens" class="text-5xl font-bold brand-green-text">0</p>
+                        </div>
+                         <div>
+                               <label for="mini-goal-slider" class="block font-medium mb-1">Mini-Goal Breakpoints (<span id="mini-goal-count">3</span>)</label>
+                               <input type="range" id="mini-goal-slider" min="2" max="5" value="3" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                        <div id="mini-goals-container" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            <!-- Mini goals will be generated here -->
+                        </div>
+                    </div>
+
+                    <!-- Session Analysis Tab -->
+                    <div id="session-analysis" class="tab-content space-y-8">
+                        <!-- Hourly Rate -->
+                        <div class="space-y-4">
+                            <h2 class="text-2xl font-bold brand-green-text border-b-2 border-gray-600 pb-2">Hourly Rate Calculator</h2>
+                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                   <label for="total-tokens-earned" class="block font-medium mb-1">Total Tokens Earned</label>
+                                   <input type="number" id="total-tokens-earned" placeholder="e.g., 5000" class="form-input w-full rounded-md p-2">
+                               </div>
+                               <div>
+                                   <label for="session-duration" class="block font-medium mb-1">Session Duration (Hours)</label>
+                                   <input type="number" id="session-duration" step="0.25" placeholder="e.g., 3.5" class="form-input w-full rounded-md p-2">
+                               </div>
+                            </div>
+                             <div class="bg-gray-900/50 p-4 rounded-lg text-center">
+                                <p class="text-gray-400 text-sm">Effective Hourly Rate</p>
+                                <p id="hourly-rate" class="text-5xl font-bold brand-green-text">$0.00</p>
+                            </div>
+                        </div>
+                        <!-- Payout Estimator -->
+                         <div class="space-y-4">
+                            <h2 class="text-2xl font-bold brand-green-text border-b-2 border-gray-600 pb-2">Payout Estimator</h2>
+                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                   <label for="gross-tokens-earned" class="block font-medium mb-1">Gross Tokens Earned</label>
+                                   <input type="number" id="gross-tokens-earned" placeholder="e.g., 5000" class="form-input w-full rounded-md p-2">
+                               </div>
+                               <div>
+                                   <label for="platform-cut" class="block font-medium mb-1">Platform Cut (%)</label>
+                                   <input type="number" id="platform-cut" value="50" placeholder="e.g., 50" class="form-input w-full rounded-md p-2">
+                               </div>
+                            </div>
+                             <div class="bg-gray-900/50 p-4 rounded-lg text-center">
+                                <p class="text-gray-400 text-sm">Your Estimated Payout</p>
+                                <p id="estimated-payout" class="text-5xl font-bold brand-green-text">$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Planning Tab -->
+                    <div id="financial-planning" class="tab-content space-y-8">
+                        <!-- Tax Withholding Estimator -->
+                        <div class="space-y-4">
+                            <h2 class="text-2xl font-bold brand-green-text border-b-2 border-gray-600 pb-2">Tax Withholding Estimator</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                   <label for="payout-for-tax" class="block font-medium mb-1">Net Payout ($)</label>
+                                   <input type="number" id="payout-for-tax" placeholder="From Session Analysis" class="form-input w-full rounded-md p-2">
+                               </div>
+                               <div>
+                                   <label for="tax-rate" class="block font-medium mb-1">Estimated Tax Rate (%)</label>
+                                   <input type="number" id="tax-rate" value="30" placeholder="e.g., 30" class="form-input w-full rounded-md p-2">
+                               </div>
+                            </div>
+                             <div class="bg-gray-900/50 p-4 rounded-lg text-center">
+                                <p class="text-gray-400 text-sm">Suggested Amount to Set Aside</p>
+                                <p id="tax-withholding" class="text-5xl font-bold text-yellow-400">$0.00</p>
+                            </div>
+                        </div>
+                        <!-- Session Profit Calculator -->
+                         <div class="space-y-4">
+                            <h2 class="text-2xl font-bold brand-green-text border-b-2 border-gray-600 pb-2">Session Profit Calculator</h2>
+                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                   <label for="payout-for-profit" class="block font-medium mb-1">Net Payout ($)</label>
+                                   <input type="number" id="payout-for-profit" placeholder="From Session Analysis" class="form-input w-full rounded-md p-2">
+                               </div>
+                               <div>
+                                   <label for="session-expenses" class="block font-medium mb-1">Session Expenses ($)</label>
+                                   <input type="number" id="session-expenses" placeholder="Outfits, supplies, etc." class="form-input w-full rounded-md p-2">
+                               </div>
+                            </div>
+                             <div class="bg-gray-900/50 p-4 rounded-lg text-center">
+                                <p class="text-gray-400 text-sm">Estimated Session Profit</p>
+                                <p id="session-profit" class="text-5xl font-bold brand-green-text">$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stream Planner Tab -->
+                    <div id="stream-planner" class="tab-content space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Left Column: Slow Stream Ideas -->
+                            <div class="space-y-6">
+                                <h2 class="text-2xl font-bold brand-green-text border-b-2 border-gray-600 pb-2">Slow Stream Idea Generator</h2>
+                                <div class="bg-gray-900/50 p-6 rounded-lg text-center space-y-4 min-h-[250px] flex flex-col justify-center items-center">
+                                    <p id="slow-stream-idea" class="text-2xl font-bold text-white">Click for an idea to do when chat is quiet!</p>
+                                </div>
+                                <button id="generate-slow-idea-btn" class="w-full brand-green brand-green-hover text-black py-3 rounded-lg font-bold">Suggest an Activity</button>
+                            </div>
+                            <!-- Right Column: Creative Spark -->
+                            <div class="space-y-6">
+                                <h2 class="text-2xl font-bold brand-green-text border-b-2 border-gray-600 pb-2">Creative Spark</h2>
+                                <!-- Theme Idea Generator -->
+                                <div class="space-y-2">
+                                    <label class="block font-medium">Single Theme Idea</label>
+                                    <div class="bg-gray-900/50 p-4 rounded-lg text-center min-h-[90px] flex items-center justify-center">
+                                        <p id="theme-idea" class="text-2xl font-bold text-white">Click for an idea!</p>
+                                    </div>
+                                    <button id="generate-theme-btn" class="w-full brand-green brand-green-hover text-black py-2 rounded-lg font-bold">Generate Theme</button>
+                                </div>
+                                <!-- Activity Randomizer -->
+                                <div class="space-y-2">
+                                    <label class="block font-medium">"What to do next?" Randomizer</label>
+                                    <div class="bg-gray-900/50 p-4 rounded-lg text-center min-h-[90px] flex items-center justify-center">
+                                        <p id="activity-idea" class="text-2xl font-bold text-white">Click for a prompt!</p>
+                                    </div>
+                                    <button id="generate-activity-btn" class="w-full brand-green brand-green-hover text-black py-2 rounded-lg font-bold">Generate Activity</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Session Log Tab -->
+                    <div id="session-log" class="tab-content space-y-6">
+                        <h2 class="text-2xl font-bold brand-green-text border-b-2 border-gray-600 pb-2">Temporary Session Log</h2>
+                        <p class="text-gray-400">Jot down temporary notes on users during your stream. This data is NOT saved and will be deleted when you refresh or close the page.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <input type="text" id="log-username" placeholder="Username" class="form-input sm:col-span-1 rounded-md p-2">
+                            <input type="text" id="log-note" placeholder="Note (e.g., Big Tipper, asked for cosplay)" class="form-input sm:col-span-2 rounded-md p-2">
+                        </div>
+                        <button id="add-log-btn" class="w-full brand-green brand-green-hover text-black py-2 rounded-lg font-bold">Add Note</button>
+                        <div id="log-container" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                            <!-- Log entries will be added here -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12 sm:py-16 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-gray-500">
+                <p class="text-base">&copy; 2025 Your Brand Name. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Tab Functionality ---
+        const tabs = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(item => item.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const target = document.getElementById(tab.dataset.tab);
+                tabContents.forEach(content => content.classList.remove('active'));
+                target.classList.add('active');
+            });
+        });
+
+        // --- Element Definitions ---
+        const desiredEarningsInput = document.getElementById('desired-earnings');
+        const tokenValueInput = document.getElementById('token-value');
+        const totalTokensDisplay = document.getElementById('total-tokens');
+        const miniGoalSlider = document.getElementById('mini-goal-slider');
+        const miniGoalsContainer = document.getElementById('mini-goals-container');
+        const camSiteSelect = document.getElementById('cam-site');
+        const miniGoalCountDisplay = document.getElementById('mini-goal-count');
+        const totalTokensEarnedInput = document.getElementById('total-tokens-earned');
+        const sessionDurationInput = document.getElementById('session-duration');
+        const hourlyRateDisplay = document.getElementById('hourly-rate');
+        const grossTokensEarnedInput = document.getElementById('gross-tokens-earned');
+        const platformCutInput = document.getElementById('platform-cut');
+        const estimatedPayoutDisplay = document.getElementById('estimated-payout');
+        const payoutForTaxInput = document.getElementById('payout-for-tax');
+        const taxRateInput = document.getElementById('tax-rate');
+        const taxWithholdingDisplay = document.getElementById('tax-withholding');
+        const payoutForProfitInput = document.getElementById('payout-for-profit');
+        const sessionExpensesInput = document.getElementById('session-expenses');
+        const sessionProfitDisplay = document.getElementById('session-profit');
+        const themeIdeaDisplay = document.getElementById('theme-idea');
+        const generateThemeBtn = document.getElementById('generate-theme-btn');
+        const activityIdeaDisplay = document.getElementById('activity-idea');
+        const generateActivityBtn = document.getElementById('generate-activity-btn');
+        const generateSlowIdeaBtn = document.getElementById('generate-slow-idea-btn');
+        const slowStreamIdeaDisplay = document.getElementById('slow-stream-idea');
+        const addLogBtn = document.getElementById('add-log-btn');
+        const logContainer = document.getElementById('log-container');
+        const logUsernameInput = document.getElementById('log-username');
+        const logNoteInput = document.getElementById('log-note');
+
+
+        const siteTokenValues = { "0.05": 0.05 };
+
+        // --- Stream Planner Data ---
+        const themeIdeas = ['Gamer Girl', 'Nerdy Secretary', 'Fitness Instructor', 'Goth GF', 'Pajama Party', 'Cosplay Character', 'Office Attire', 'Girl Next Door', 'ASMR Session', 'Kitchen Cooking Show', 'Music & Dance Party', 'Art Stream', 'Latex & Leather', 'Maid Cafe', 'Workout Session', 'Bookworm/Librarian', 'Mermaid Fantasy', 'Elegant Lingerie', 'Casual Hangout', 'Formal Gown', 'Bunny Girl', 'Cat Girl (Neko)', 'Fairy/Elf', 'Vampire', 'Cheerleader', 'Schoolgirl Uniform', 'Wet Look (oil/water)', 'Body Paint', 'Glitter Bomb', 'Vintage Pin-up', 'Cyberpunk Hacker', 'Rave Girl', 'Boho Chic', 'Rocker Chick', 'Dominatrix', 'Angel/Demon', 'Cowgirl/Cowboy', 'Witchy/Tarot Reading', 'Princess/Royalty', "'Just Woke Up' Messy Hair", 'Steampunk Adventurer', '80s Aerobics Instructor', 'Hippie/Flower Child', 'Red Carpet Glamour', "'Date Night' theme", 'Mad Scientist', 'Christmas Elf / Mrs. Claus (seasonal)', 'Beach Babe / Bikini', 'Nurse / Doctor', 'Police Officer', 'Firefighter', 'Flight Attendant', 'Ballerina', 'Skater Girl', 'Surfer Chick', 'Y2K Fashion', '90s Grunge', '70s Disco', 'Victorian Era', 'Renaissance Fair', 'Lifeguard', 'Teacher\'s Pet', 'Spy/Secret Agent', 'Rockabilly Belle', 'Barista', 'Yoga Instructor'];
+        const activityIdeas = ['Share a funny story', 'Ask chat about their favorite movie', 'Change your lipstick color', 'Put your hair up/down', 'Play a short, simple game', 'Do 10 squats on camera', 'Let chat choose the next song', 'Write a viewer\'s name on your body', 'Show off your favorite outfit', 'Talk about your biggest pet peeve', 'Try a new makeup look', 'Read a silly poem', 'Tell a secret (not too personal!)', 'Show off your shoes', 'Ask chat for a \'truth or dare\'', 'Do a 360-degree spin', 'Apply lotion to arms/legs', 'Have a 1-minute dance party', 'Try a TikTok dance', 'Blind taste test of a snack', 'Draw a viewer\'s PFP badly', 'Give a tour of your desk', 'Imitate a famous celebrity', 'Try to juggle', 'Show off a hidden talent', 'Tell a corny joke', 'Let chat build a story', 'Use your non-dominant hand', 'Rate popular snack foods', 'Say the alphabet backward', 'Show off a weird collection', 'Talk about your first concert', 'Build with LEGOs', 'Let chat pick your nail polish color', 'Try to learn a magic trick', 'Give yourself a temporary tattoo', 'Try a food challenge', 'Make funny faces for 30 seconds', 'Try to beatbox', 'Share your most embarrassing moment', 'Create a nickname for a regular', "Tell chat your 'Top 5'", 'Guess objects blindfolded', 'Use a funny voice for 5 mins', 'Try an accent for 5 mins', 'Compliment 3 people in chat', 'Apply a face mask', "Talk about your lottery plans", 'Make a paper airplane', 'Play \'Would You Rather\'', 'Play \'Never Have I Ever\'', 'Do an impression of a cartoon character', 'Do a mukbang with a snack', 'Re-enact a famous movie scene', 'Paint your nails', 'Do a hair tutorial', 'Rate different types of candy', 'Try to write with your foot'];
+        const slowStreamIdeas = ["Watch a short, sexy video", "Do a Q&A with current viewers", "Try on a new outfit/lingerie", "Do your makeup or a touch-up", "Read a spicy story out loud", "Organize your toy collection", "Practice some dance moves", "Browse a subreddit and react", "Write names on a whiteboard", "Just relax and listen to music", "Play a simple single-player game", "Watch porn and give commentary", "Meditate or do some stretches", "Clean your room/cam space", "Try a new hairstyle on camera", "Eat a snack sensually", "Write a 'To-Do' list for the stream", "Show off your tattoos or piercings", "Set up or test new lighting", "Read viewer profiles out loud", "Make a cocktail/drink on stream", "Plan your next stream theme", "Write out a new tip menu", "Respond to DMs (on another screen)", "Online shop for new outfits", "Polish your nails", "Watch a music video and vibe", "Do a skincare routine", "Read a book or magazine", "Tidy up your background", "Light some candles or incense", "Play with a pet", "Watch a funny YouTube compilation", "Listen to a podcast", "Journal about your day", "Brainstorm new content ideas", "Create a music playlist", "Practice shuffling cards", "Look up new recipes", "Eat a meal", "Charge your toys", "Reply to social media comments", "Apply a face mask", "Tease the camera without saying anything", "Apply temporary tattoos", "Brush your hair slowly"];
+
+        let lastThemeIndex = -1;
+        let lastActivityIndex = -1;
+        let lastSlowIdeaIndex = -1;
+        
+
+        // --- Functions ---
+        function handleSiteChange() { const selectedValue = camSiteSelect.value; if (selectedValue === 'custom') { tokenValueInput.value = ''; tokenValueInput.readOnly = false; tokenValueInput.focus(); } else { tokenValueInput.value = siteTokenValues[selectedValue]; tokenValueInput.readOnly = true; } calculateAll(); }
+        function calculateTokenGoal() { const earnings = parseFloat(desiredEarningsInput.value) || 0; const value = parseFloat(tokenValueInput.value) || 0; if (earnings > 0 && value > 0) { const totalTokens = Math.ceil(earnings / value); totalTokensDisplay.textContent = totalTokens.toLocaleString(); updateMiniGoals(totalTokens); } else { totalTokensDisplay.textContent = "0"; updateMiniGoals(0); } }
+        function updateMiniGoals(totalTokens) { const numGoals = parseInt(miniGoalSlider.value); miniGoalCountDisplay.textContent = numGoals; miniGoalsContainer.innerHTML = ''; let gridColsClass = 'sm:grid-cols-3'; if (numGoals === 2) gridColsClass = 'sm:grid-cols-2'; if (numGoals === 4) gridColsClass = 'sm:grid-cols-4'; if (numGoals === 5) gridColsClass = 'sm:grid-cols-5'; miniGoalsContainer.className = `grid grid-cols-2 ${gridColsClass} gap-4`; if (totalTokens === 0) return; for (let i = 1; i <= numGoals; i++) { const goalAmount = Math.ceil((totalTokens / numGoals) * i); const goalEl = document.createElement('div'); goalEl.className = 'bg-gray-700/50 p-2 rounded-lg text-center'; goalEl.innerHTML = `<p class="text-gray-400 text-xs">Goal ${i}</p><p class="font-bold text-lg text-green-400">${goalAmount.toLocaleString()}</p>`; miniGoalsContainer.appendChild(goalEl); } }
+        function calculateHourlyRate() { const tokensEarned = parseFloat(totalTokensEarnedInput.value) || 0; const duration = parseFloat(sessionDurationInput.value) || 0; const tokenValue = parseFloat(tokenValueInput.value) || 0; if (tokensEarned > 0 && duration > 0 && tokenValue > 0) { const totalEarnings = tokensEarned * tokenValue; const rate = totalEarnings / duration; hourlyRateDisplay.textContent = `$${rate.toFixed(2)}`; } else { hourlyRateDisplay.textContent = "$0.00"; } }
+        function calculatePayout() { const grossTokens = parseFloat(grossTokensEarnedInput.value) || 0; const cut = parseFloat(platformCutInput.value) || 0; const tokenValue = parseFloat(tokenValueInput.value) || 0; if (grossTokens > 0 && tokenValue > 0) { const grossEarnings = grossTokens * tokenValue; const payout = grossEarnings * ((100 - cut) / 100); estimatedPayoutDisplay.textContent = `$${payout.toFixed(2)}`; payoutForTaxInput.value = payout.toFixed(2); payoutForProfitInput.value = payout.toFixed(2); } else { estimatedPayoutDisplay.textContent = "$0.00"; } }
+        function calculateTaxWithholding() { const payout = parseFloat(payoutForTaxInput.value) || 0; const rate = parseFloat(taxRateInput.value) || 0; if (payout > 0 && rate > 0) { const withholding = payout * (rate / 100); taxWithholdingDisplay.textContent = `$${withholding.toFixed(2)}`; } else { taxWithholdingDisplay.textContent = "$0.00"; } }
+        function calculateSessionProfit() { const payout = parseFloat(payoutForProfitInput.value) || 0; const expenses = parseFloat(sessionExpensesInput.value) || 0; const profit = payout - expenses; sessionProfitDisplay.textContent = `$${profit.toFixed(2)}`; }
+
+        function generateRandomIdea(ideaArray, displayElement, lastIndex) { let randomIndex; do { randomIndex = Math.floor(Math.random() * ideaArray.length); } while (randomIndex === lastIndex); displayElement.textContent = ideaArray[randomIndex]; return randomIndex; }
+
+        generateThemeBtn.addEventListener('click', () => { lastThemeIndex = generateRandomIdea(themeIdeas, themeIdeaDisplay, lastThemeIndex); });
+        generateActivityBtn.addEventListener('click', () => { lastActivityIndex = generateRandomIdea(activityIdeas, activityIdeaDisplay, lastActivityIndex); });
+        generateSlowIdeaBtn.addEventListener('click', () => { lastSlowIdeaIndex = generateRandomIdea(slowStreamIdeas, slowStreamIdeaDisplay, lastSlowIdeaIndex); });
+
+        addLogBtn.addEventListener('click', () => {
+            const username = logUsernameInput.value.trim();
+            const note = logNoteInput.value.trim();
+
+            if (username && note) {
+                const logEntry = document.createElement('div');
+                logEntry.className = 'bg-gray-900/50 p-3 rounded-lg flex justify-between items-center';
+                logEntry.innerHTML = `
+                    <div>
+                        <p class="font-bold text-white">${username}</p>
+                        <p class="text-gray-400 text-sm">${note}</p>
+                    </div>
+                    <button class="text-red-500 hover:text-red-400 font-bold text-xl remove-log-btn">&times;</button>
+                `;
+                logContainer.prepend(logEntry);
+
+                logUsernameInput.value = '';
+                logNoteInput.value = '';
+                logUsernameInput.focus();
+            }
+        });
+
+        logContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-log-btn')) {
+                e.target.parentElement.remove();
+            }
+        });
+
+        function calculateAll() { calculateTokenGoal(); calculateHourlyRate(); calculatePayout(); calculateTaxWithholding(); calculateSessionProfit(); }
+
+        camSiteSelect.addEventListener('change', handleSiteChange);
+        const allInputs = document.querySelectorAll('.form-input, .h-2');
+        allInputs.forEach(el => el.addEventListener('input', calculateAll));
+        totalTokensEarnedInput.addEventListener('input', () => { grossTokensEarnedInput.value = grossTokensEarnedInput.value; calculateAll(); });
+        grossTokensEarnedInput.addEventListener('input', () => { totalTokensEarnedInput.value = grossTokensEarnedInput.value; calculateAll(); });
+
+        handleSiteChange();
+        calculateAll();
+    });
+    </script>
+</body>
+</html>
+
