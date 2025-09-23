@@ -249,6 +249,12 @@
                                     </div>
                                     <button id="generate-activity-btn" class="w-full brand-green brand-green-hover text-black py-2 rounded-lg font-bold">Generate Activity</button>
                                 </div>
+                                <!-- Spin the Wheel Button -->
+                                <div class="space-y-2 pt-4">
+                                     <a href="https://kaizeninnovations.github.io/SpinTheWheel/" target="_blank" class="w-full block text-center bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-lg font-bold transition-colors">
+                                        Open Spin The Wheel Game
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -257,12 +263,17 @@
                     <div id="session-log" class="tab-content space-y-6">
                         <h2 class="text-2xl font-bold brand-green-text border-b-2 border-gray-600 pb-2">Temporary Session Log</h2>
                         <p class="text-gray-400">Jot down temporary notes on users during your stream. This data is NOT saved and will be deleted when you refresh or close the page.</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <input type="text" id="log-username" placeholder="Username" class="form-input sm:col-span-1 rounded-md p-2">
-                            <input type="text" id="log-note" placeholder="Note (e.g., Big Tipper, asked for cosplay)" class="form-input sm:col-span-2 rounded-md p-2">
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <input type="text" id="log-username" placeholder="Username" class="form-input sm:col-span-1 rounded-md p-2">
+                                <input type="text" id="log-note" placeholder="Note (e.g., Big Tipper, asked for cosplay)" class="form-input sm:col-span-2 rounded-md p-2">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <button id="add-log-btn" class="w-full brand-green brand-green-hover text-black py-2 rounded-lg font-bold">Add Note</button>
+                                <button id="export-log-btn" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-2 rounded-lg font-bold">Export / Print Log</button>
+                            </div>
                         </div>
-                        <button id="add-log-btn" class="w-full brand-green brand-green-hover text-black py-2 rounded-lg font-bold">Add Note</button>
-                        <div id="log-container" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                        <div id="log-container" class="space-y-3 max-h-80 overflow-y-auto pr-2 border-t border-gray-700 pt-6 mt-6">
                             <!-- Log entries will be added here -->
                         </div>
                     </div>
@@ -328,6 +339,7 @@
         const logContainer = document.getElementById('log-container');
         const logUsernameInput = document.getElementById('log-username');
         const logNoteInput = document.getElementById('log-note');
+        const exportLogBtn = document.getElementById('export-log-btn');
 
 
         const siteTokenValues = { "0.05": 0.05 };
@@ -363,7 +375,7 @@
 
             if (username && note) {
                 const logEntry = document.createElement('div');
-                logEntry.className = 'bg-gray-900/50 p-3 rounded-lg flex justify-between items-center';
+                logEntry.className = 'bg-gray-900/50 p-3 rounded-lg flex justify-between items-center log-entry-item';
                 logEntry.innerHTML = `
                     <div>
                         <p class="font-bold text-white">${username}</p>
@@ -385,6 +397,55 @@
             }
         });
 
+        exportLogBtn.addEventListener('click', () => {
+            const logEntries = logContainer.querySelectorAll('.log-entry-item');
+            if (logEntries.length === 0) {
+                exportLogBtn.textContent = 'Log is empty!';
+                exportLogBtn.classList.add('bg-red-500', 'hover:bg-red-400');
+                setTimeout(() => {
+                    exportLogBtn.textContent = 'Export / Print Log';
+                    exportLogBtn.classList.remove('bg-red-500', 'hover:bg-red-400');
+                }, 2000);
+                return;
+            }
+
+            let logContent = `
+                <html>
+                    <head>
+                        <title>Streamer Session Log</title>
+                        <style>
+                            body { font-family: Inter, sans-serif; margin: 2rem; color: #333; }
+                            h1 { color: #000; border-bottom: 2px solid #eee; padding-bottom: 0.5rem; }
+                            .entry { border-bottom: 1px solid #ccc; padding: 1rem 0; }
+                            .entry:last-child { border-bottom: none; }
+                            strong { font-weight: 600; color: #000; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>Streamer Session Log</h1>
+                        <p>Exported on: ${new Date().toLocaleString()}</p>
+            `;
+
+            logEntries.forEach(entry => {
+                const username = entry.querySelector('.font-bold').textContent;
+                const note = entry.querySelector('.text-gray-400').textContent;
+                logContent += `
+                    <div class="entry">
+                        <p><strong>Username:</strong> ${username}</p>
+                        <p><strong>Note:</strong> ${note}</p>
+                    </div>
+                `;
+            });
+
+            logContent += `</body></html>`;
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(logContent);
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+        });
+
         function calculateAll() { calculateTokenGoal(); calculateHourlyRate(); calculatePayout(); calculateTaxWithholding(); calculateSessionProfit(); }
 
         camSiteSelect.addEventListener('change', handleSiteChange);
@@ -399,4 +460,6 @@
     </script>
 </body>
 </html>
+
+
 
